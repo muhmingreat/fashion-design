@@ -1,0 +1,306 @@
+@import 'tailwindcss';
+
+/* StitchSpec Design System - Dark Mode Only */
+@layer base {
+  :root {
+    /* Primary Colors */
+    --primary: #4F46E5;
+    --primary-hover: #6366F1;
+    --primary-muted: #EEF2FF;
+    
+    /* Secondary & Accent */
+    --secondary: #A78BFA;
+    --accent: #10B981;
+    --accent-dark: #059669;
+    --accent-light: #D1FAE5;
+    
+    /* Warning & Error */
+    --warning: #F59E0B;
+    --warning-light: #FEF3C7;
+    --error: #EF4444;
+    --error-light: #FEE2E2;
+    
+    /* Surface Colors (Dark Mode) */
+    --surface-0: #111827;
+    --surface-1: #1F2937;
+    --surface-2: #374151;
+    --surface-3: #4B5563;
+    
+    /* Text Colors */
+    --text-primary: #F9FAFB;
+    --text-secondary: #D1D5DB;
+    --text-muted: #9CA3AF;
+    --text-disabled: #6B7280;
+    
+    /* UI Colors for reference */
+    --dark-bg: #111827;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Typography Scale */
+@layer components {
+  .display {
+    @apply text-5xl font-black tracking-tighter;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+  }
+
+  .h1 {
+    @apply text-4xl font-bold tracking-tight;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
+
+  .h2 {
+    @apply text-3xl font-bold;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .h3 {
+    @apply text-2xl font-semibold;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .h4 {
+    @apply text-xl font-semibold;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .body-lg {
+    @apply text-base font-normal;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .body-sm {
+    @apply text-sm font-normal;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .caption {
+    @apply text-xs font-medium uppercase;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* Button Styles */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-[10px] font-semibold text-[15px] transition-all duration-200 cursor-pointer;
+    background-color: #4F46E5;
+    color: #F9FAFB;
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background-color: #6366F1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(79, 70, 229, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-[10px] font-semibold text-[15px] transition-all duration-200 cursor-pointer;
+    background-color: transparent;
+    color: #F9FAFB;
+    border: 1.5px solid #374151;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    background-color: #1F2937;
+    border-color: #4B5563;
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded-[8px] font-semibold text-[13px] transition-all duration-200 cursor-pointer;
+    background-color: transparent;
+    color: #A78BFA;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-ghost:hover {
+    color: #6366F1;
+  }
+
+  .btn-small {
+    @apply px-4 py-2 rounded-[10px] font-semibold text-[13px] transition-all duration-200 cursor-pointer;
+    background-color: #4F46E5;
+    color: #F9FAFB;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-small:hover {
+    background-color: #6366F1;
+  }
+}
+
+/* Card Styles */
+@layer components {
+  .card {
+    @apply rounded-[16px] p-6 bg-[#1F2937];
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+  }
+
+  .card-elevated {
+    @apply rounded-[16px] p-6 bg-[#1F2937];
+    box-shadow: 0 8px 48px rgba(79, 70, 229, 0.15);
+  }
+
+  .card-glass {
+    @apply rounded-[16px] p-6;
+    background-color: rgba(31, 41, 55, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes spin-custom {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #374151 0%,
+      #4B5563 50%,
+      #374151 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .spin {
+    animation: spin-custom 1s linear infinite;
+  }
+
+  .pulse {
+    animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .glass-blur {
+    backdrop-filter: blur(12px);
+  }
+}
